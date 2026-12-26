@@ -21,4 +21,4 @@ npm run release     # build, deploy to gh-pages, remove local build/
 
 The repository is [`aaronik/kellyhead-site`](https://github.com/aaronik/kellyhead-site). Pages deploys from **gh-pages → / (root)**. The custom domain `kellyhead.com` is configured in `public/CNAME` and included in each build.
 
-All 29 original photo attachments from Kelly's emails are represented by optimized WebP copies in `assets/photos/` and each is included in the gallery. To add more, convert an original to WebP and add its relative path to `index.html`. `npm test` checks asset references and verifies that the complete 29-photo collection appears exactly once in the gallery.
+Kelly’s photos are stored as optimized WebP copies in `assets/photos/`. To add a photo, convert the original to WebP, add a gallery entry with descriptive alt text in `index.html`, and update the gallery count. `npm test` verifies that each photo appears exactly once in the gallery and that the displayed count matches.

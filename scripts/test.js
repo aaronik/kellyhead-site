@@ -14,8 +14,9 @@ const photos = fs.readdirSync(path.join(root, 'assets/photos')).filter(file => f
 const gallery = [...html.matchAll(/data-full="assets\/photos\/([^"#]+)"/g)].map(match => match[1]).sort();
 const missingFromGallery = photos.filter(photo => !gallery.includes(photo));
 const duplicates = gallery.filter((photo, index) => gallery.indexOf(photo) !== index);
-if (missing.length || missingAssets.length || photos.length !== 29 || gallery.length !== 29 || missingFromGallery.length || duplicates.length) {
-  console.error('Missing content:', missing, '\nMissing assets:', missingAssets, '\nPhotos:', photos.length, '\nGallery entries:', gallery.length, '\nNot in gallery:', missingFromGallery, '\nDuplicates:', duplicates);
+const countMatches = html.includes(`<p class="gallery-note">${photos.length} photographs shared by Kelly`);
+if (missing.length || missingAssets.length || !photos.length || gallery.length !== photos.length || missingFromGallery.length || duplicates.length || !countMatches) {
+  console.error('Missing content:', missing, '\nMissing assets:', missingAssets, '\nPhotos:', photos.length, '\nGallery entries:', gallery.length, '\nNot in gallery:', missingFromGallery, '\nDuplicates:', duplicates, '\nDisplayed count matches:', countMatches);
   process.exit(1);
 }
 console.log(`Passed: content, navigation, contact, and all ${gallery.length} Kelly photos in the gallery.`);
